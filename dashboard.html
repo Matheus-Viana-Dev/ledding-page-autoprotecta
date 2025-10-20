@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AutoProtecta</title>
+    <meta name="description" content="Área exclusiva AutoProtecta">
+
+    <!-- Fontes Satoshi conforme especificação -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- CSS da identidade visual AutoProtecta -->
+    <link rel="stylesheet" href="css/autoprotecta-identity.css">
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo-sem-fundo.png">
+    <link rel="icon" type="image/x-icon" href="images/logo-sem-fundo.png">
+    <link rel="shortcut icon" type="image/png" href="images/logo-sem-fundo.png">
+    <link rel="apple-touch-icon" href="images/logo-sem-fundo.png">
+
+    <style>
+        /* Estilos do Dashboard */
+        body {
+            background: var(--platinum-light);
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            background: var(--smoky-black);
+            padding: var(--space-4) 0;
+            border-bottom: 2px solid var(--orioles-orange);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-6);
+        }
+
+        .header-logo {
+            max-width: 150px;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: var(--space-6);
+            align-items: center;
+            flex: 1;
+        }
+
+        .header-nav a {
+            color: var(--platinum);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: var(--font-medium);
+        }
+
+        .header-nav a:hover {
+            color: var(--orioles-orange);
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            color: var(--text-white);
+            font-weight: var(--font-bold);
+            font-size: var(--text-sm);
+            display: block;
+        }
+
+        .user-email {
+            color: var(--platinum);
+            font-size: var(--text-xs);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--orioles-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-bold);
+        }
+
+        .logout-btn {
+            background: var(--smoky-black-light);
+            border: 1px solid var(--platinum-alpha-20);
+            color: var(--platinum);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: var(--text-sm);
+        }
+
+        .logout-btn:hover {
+            background: var(--orioles-orange);
+            color: white;
+            border-color: var(--orioles-orange);
+        }
+
+        .dashboard-content {
+            padding: var(--space-8) 0;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .welcome-title {
+            font-size: var(--text-3xl);
+            font-weight: var(--font-bold);
+            color: var(--smoky-black);
+            margin-bottom: var(--space-2);
+        }
+
+        .welcome-subtitle {
+            color: var(--text-muted);
+            font-size: var(--text-base);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+
+        .stat-card {
+            background: white;
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--orioles-orange);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--orange-alpha-10);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--orioles-orange);
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-4);
+        }
+
+        .stat-value {
+            font-size: var(--text-4xl);
+            font-weight: var(--font-bold);
+            color: var(--smoky-black);
+            margin-bottom: var(--space-2);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: var(--text-sm);
+        }
+
+        .quick-actions {
+            background: white;
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--space-6);
+        }
+
+        .section-title {
+            font-size: var(--text-2xl);
+            font-weight: var(--font-bold);
+            color: var(--smoky-black);
+            margin-bottom: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .section-title i {
+            color: var(--orioles-orange);
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-4);
+        }
+
+        .action-btn {
+            background: var(--platinum-light);
+            border: 1px solid var(--platinum-dark);
+            padding: var(--space-6);
+            border-radius: var(--radius);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--smoky-black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .action-btn:hover {
+            background: var(--orioles-orange);
+            color: white;
+            border-color: var(--orioles-orange);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .action-btn i {
+            font-size: var(--text-3xl);
+        }
+
+        .action-btn span {
+            font-weight: var(--font-medium);
+        }
+
+        .recent-activity {
+            background: white;
+            padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .activity-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .activity-item {
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--platinum);
+            display: flex;
+            gap: var(--space-4);
+            align-items: start;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--orange-alpha-10);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--orioles-orange);
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: var(--font-medium);
+            color: var(--smoky-black);
+            margin-bottom: var(--space-1);
+        }
+
+        .activity-time {
+            color: var(--text-muted);
+            font-size: var(--text-sm);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            .header-nav {
+                order: 3;
+                width: 100%;
+                padding-top: var(--space-4);
+                border-top: 1px solid var(--platinum-alpha-20);
+            }
+
+            .user-info {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <img src="images/logo-autoprotecta-horizontal-preto.png" alt="AutoProtecta" class="header-logo">
+
+                <nav class="header-nav">
+                    <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                    <a href="index.html"><i class="fas fa-globe"></i> Site Público</a>
+                    <a href="#"><i class="fas fa-file-alt"></i> Cotações</a>
+                    <a href="#"><i class="fas fa-cog"></i> Configurações</a>
+                </nav>
+
+                <div class="header-user">
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Usuário</span>
+                        <span class="user-email" id="user-email">usuario@email.com</span>
+                    </div>
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <button class="logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard-content">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section animate-fade-in">
+                <h1 class="welcome-title">Bem-vindo ao Dashboard, <span id="welcome-name">Usuário</span>!</h1>
+                <p class="welcome-subtitle">Gerencie suas cotações e acompanhe o desempenho da AutoProtecta</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid animate-fade-in">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Cotações Pendentes</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-value">156</div>
+                    <div class="stat-label">Cotações Concluídas</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-value">89</div>
+                    <div class="stat-label">Clientes Ativos</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-value">4.8</div>
+                    <div class="stat-label">Avaliação Média</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions animate-fade-in">
+                <h2 class="section-title">
+                    <i class="fas fa-bolt"></i>
+                    Ações Rápidas
+                </h2>
+                <div class="actions-grid">
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Nova Cotação</span>
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Novo Cliente</span>
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Relatórios</span>
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span>Mensagens</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity animate-fade-in">
+                <h2 class="section-title">
+                    <i class="fas fa-clock"></i>
+                    Atividades Recentes
+                </h2>
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Nova cotação recebida</div>
+                            <div class="activity-time">João Silva solicitou cotação para Honda Civic 2022 - Há 5 minutos</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Cotação aprovada</div>
+                            <div class="activity-time">Maria Santos aprovou proteção para Toyota Corolla - Há 1 hora</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Novo cliente cadastrado</div>
+                            <div class="activity-time">Pedro Oliveira completou o cadastro - Há 2 horas</div>
+                        </div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">Nova avaliação recebida</div>
+                            <div class="activity-time">Ana Costa avaliou o serviço com 5 estrelas - Há 3 horas</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Protege a página - redireciona para login se não autenticado
+        Auth.requireAuth();
+
+        // Carrega dados do usuário
+        const user = Auth.getUser();
+        if (user) {
+            document.getElementById('user-name').textContent = user.name;
+            document.getElementById('user-email').textContent = user.email;
+            document.getElementById('welcome-name').textContent = user.name.split(' ')[0];
+
+            // Define avatar com inicial do nome
+            const initial = user.name.charAt(0).toUpperCase();
+            document.getElementById('user-avatar').textContent = initial;
+        }
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Deseja realmente sair?')) {
+                Auth.logout();
+            }
+        });
+    </script>
+</body>
+</html>

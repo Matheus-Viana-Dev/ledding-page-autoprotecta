@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AutoProtecta</title>
+    <meta name="description" content="Acesse sua área exclusiva AutoProtecta">
+
+    <!-- Fontes Satoshi conforme especificação -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- CSS da identidade visual AutoProtecta -->
+    <link rel="stylesheet" href="css/autoprotecta-identity.css">
+
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/logo-sem-fundo.png">
+    <link rel="icon" type="image/x-icon" href="images/logo-sem-fundo.png">
+    <link rel="shortcut icon" type="image/png" href="images/logo-sem-fundo.png">
+    <link rel="apple-touch-icon" href="images/logo-sem-fundo.png">
+
+    <style>
+        /* Estilos específicos da página de login */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--smoky-black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--orange-alpha-10) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .login-box {
+            background: var(--smoky-black-light);
+            border: 1px solid var(--platinum-alpha-20);
+            border-radius: var(--radius-xl);
+            padding: var(--space-12);
+            width: 100%;
+            max-width: 450px;
+            margin: var(--space-6);
+            position: relative;
+            z-index: 1;
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--space-8);
+        }
+
+        .login-logo {
+            max-width: 200px;
+            margin-bottom: var(--space-6);
+        }
+
+        .login-title {
+            color: var(--text-white);
+            font-size: var(--text-3xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-2);
+        }
+
+        .login-subtitle {
+            color: var(--platinum);
+            font-size: var(--text-base);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-6);
+        }
+
+        .form-label {
+            display: block;
+            color: var(--text-white);
+            font-size: var(--text-sm);
+            font-weight: var(--font-medium);
+            margin-bottom: var(--space-2);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--space-4);
+            background: var(--smoky-black);
+            border: 1px solid var(--platinum-alpha-20);
+            border-radius: var(--radius);
+            color: var(--text-white);
+            font-size: var(--text-base);
+            font-family: var(--font-family);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--orioles-orange);
+            box-shadow: 0 0 0 3px var(--orange-alpha-10);
+        }
+
+        .form-input::placeholder {
+            color: var(--platinum-alpha-20);
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            left: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--platinum);
+            pointer-events: none;
+        }
+
+        .input-icon .form-input {
+            padding-left: var(--space-12);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--platinum);
+            cursor: pointer;
+            padding: var(--space-2);
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: var(--orioles-orange);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+            font-size: var(--text-sm);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--orioles-orange);
+        }
+
+        .checkbox-group label {
+            color: var(--platinum);
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: var(--orioles-orange);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--orioles-orange-light);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: var(--space-4);
+            background: var(--orioles-orange);
+            color: var(--text-white);
+            border: none;
+            border-radius: var(--radius);
+            font-size: var(--text-base);
+            font-weight: var(--font-bold);
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+        }
+
+        .login-button:hover {
+            background: var(--orioles-orange-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .login-button.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .login-divider {
+            text-align: center;
+            margin: var(--space-6) 0;
+            position: relative;
+        }
+
+        .login-divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: var(--platinum-alpha-20);
+        }
+
+        .login-divider span {
+            background: var(--smoky-black-light);
+            padding: 0 var(--space-4);
+            color: var(--platinum);
+            font-size: var(--text-sm);
+            position: relative;
+            z-index: 1;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: var(--space-6);
+            color: var(--platinum);
+            font-size: var(--text-sm);
+        }
+
+        .register-link a {
+            color: var(--orioles-orange);
+            text-decoration: none;
+            font-weight: var(--font-medium);
+            transition: color 0.3s ease;
+        }
+
+        .register-link a:hover {
+            color: var(--orioles-orange-light);
+        }
+
+        .back-to-home {
+            text-align: center;
+            margin-top: var(--space-6);
+        }
+
+        .back-to-home a {
+            color: var(--platinum);
+            text-decoration: none;
+            font-size: var(--text-sm);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            transition: color 0.3s ease;
+        }
+
+        .back-to-home a:hover {
+            color: var(--text-white);
+        }
+
+        .error-message {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            color: #fca5a5;
+            padding: var(--space-3);
+            border-radius: var(--radius);
+            margin-bottom: var(--space-6);
+            font-size: var(--text-sm);
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .login-box {
+                padding: var(--space-8);
+                margin: var(--space-4);
+            }
+
+            .login-title {
+                font-size: var(--text-2xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box animate-fade-in">
+            <div class="login-header">
+                <img src="images/logo-autoprotecta-horizontal-preto.png" alt="AutoProtecta" class="login-logo">
+                <h1 class="login-title">Bem-vindo de volta</h1>
+                <p class="login-subtitle">Acesse sua área exclusiva</p>
+            </div>
+
+            <div id="error-message" class="error-message">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="error-text">Email ou senha incorretos</span>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="seu@email.com"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Senha</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="••••••••"
+                            required
+                        >
+                        <button type="button" class="password-toggle" id="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">Lembrar-me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="login-button" id="login-button">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Entrar</span>
+                </button>
+            </form>
+
+            <div class="login-divider">
+                <span>ou</span>
+            </div>
+
+            <div class="register-link">
+                Não tem uma conta? <a href="index.html">Conheça a AutoProtecta</a>
+            </div>
+
+            <div class="back-to-home">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i>
+                    Voltar para o site
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Redireciona se já estiver autenticado
+        Auth.redirectIfAuthenticated();
+
+        // Toggle password visibility
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            const button = document.getElementById('login-button');
+            const errorMessage = document.getElementById('error-message');
+
+            // Show loading state
+            button.classList.add('loading');
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Entrando...</span>';
+            errorMessage.classList.remove('show');
+
+            // Simulate authentication (will be replaced by actual auth)
+            setTimeout(() => {
+                const success = Auth.login(email, password, remember);
+
+                if (success) {
+                    // Redirect to dashboard
+                    window.location.href = 'dashboard.html';
+                } else {
+                    // Show error
+                    errorMessage.classList.add('show');
+                    button.classList.remove('loading');
+                    button.innerHTML = '<i class="fas fa-sign-in-alt"></i><span>Entrar</span>';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
